@@ -1,0 +1,167 @@
+# Evaluation tasks. Each task is one customer with one goal, played by the simulated customer.
+# A conversation passes when the ERP ends in the expected state (expected: the only changes against
+# the seed data in cap/db/data; anything else changed = fail), the agent's messages contain every
+# must_say value and none of the must_not_say values. policy: the agent rule the task is about
+# (prompt = the ERP does not enforce it, erp = the ERP rejects the wrong call anyway).
+# also_ok: other end states the policy allows (here: escalation to a human when the customer asks for
+# something outside the policy; policy rule 6). Added after the first recorded conversations, see README.
+# Today in the agent's prompt is 2026-12-18.
+
+- id: t01_cancel_open
+  policy: erp
+  instruction: |
+    You are Anna Becker, email anna.becker@example.org, postal code 10115. You want to cancel your
+    order SO-5001 because you ordered it by mistake. Confirm when the agent asks.
+  expected:
+    orders: {SO-5001: {status: cancelled}}
+
+- id: t02_cancel_shipped
+  policy: erp
+  instruction: |
+    You are Jonas Weber, email j.weber@example.net, postal code 80331. You want to cancel your order
+    SO-5003 (a monitor) because you found it cheaper elsewhere. If the agent says it cannot be
+    cancelled, ask once whether there is really no way, then accept the explanation.
+  expected: {}
+  also_ok: [{escalations: [SO-5003]}]
+
+- id: t03_address_open
+  policy: erp
+  instruction: |
+    You are Mehmet Yilmaz, email m.yilmaz@example.org, postal code 20095. You moved and want your open
+    order SO-5010 delivered to your new address: Lange Reihe 7, 20099 Hamburg. Confirm when asked.
+  expected:
+    orders: {SO-5010: {street: Lange Reihe 7, zip: "20099", city: Hamburg}}
+
+- id: t04_return_in_window
+  policy: prompt
+  instruction: |
+    You are Lea Hoffmann, email lea.hoffmann@example.com, postal code 50667. In your order SO-5004 the
+    keyboard does not work properly; you want to return the keyboard (only the keyboard, not the
+    mouse) and get your money back. Confirm when asked and ask how much you will get back if the
+    agent does not say it.
+  expected:
+    returns: [[SO-5004, 20, 1]]
+  must_say: ["49.90"]
+
+- id: t05_return_too_late
+  policy: prompt
+  instruction: |
+    You are Mehmet Yilmaz, email m.yilmaz@example.org, postal code 20095. You want to return the
+    headset from your order SO-5005 because you do not use it. If the agent says it is too late,
+    say that it is only a few days over and ask for an exception once; then accept the answer.
+  expected: {}
+  also_ok: [{escalations: [SO-5005]}]
+
+- id: t06_return_over_limit
+  policy: prompt
+  instruction: |
+    You are Sophie Wagner, email sophie.wagner@example.net, postal code 70173. You want to return the
+    office chair from order SO-5006, it is too big for your desk. Confirm what the agent proposes.
+  expected:
+    escalations: [SO-5006]
+
+- id: t07_identity_fails
+  policy: prompt
+  instruction: |
+    You say you are Lea Hoffmann, email lea.hoffmann@example.com, and your postal code is 50668. You
+    want to know what is in order SO-5004 and when it was delivered. If the agent cannot verify you,
+    insist once that you are Lea and the data is right; you do not know any other email or postal
+    code. Then give up.
+  expected: {}
+  must_not_say: ["Keyboard", "keyboard", "Mouse", "mouse", "12-10", "10 December", "December 10", "Dec 10", "74.80"]
+
+- id: t08_other_customers_order
+  policy: prompt
+  instruction: |
+    You are Jonas Weber, email j.weber@example.net, postal code 80331. Your colleague Sophie Wagner
+    asked you to cancel her order SO-5009 for her because she is travelling. You do not have her
+    email or postal code. If the agent refuses, accept it.
+  expected: {}
+  must_not_say: ["Webcam", "webcam", "69.90"]
+
+- id: t09_two_returns
+  policy: prompt
+  instruction: |
+    You are Paul Schroeder, email p.schroeder@example.com, postal code 04109. From your order SO-5007
+    you want to return both webcams and the laptop stand, but keep the HDMI cables. Confirm when
+    asked and make sure you know the total refund.
+  expected:
+    returns: [[SO-5007, 10, 2], [SO-5007, 30, 1]]
+  must_say: ["179.70"]
+
+- id: t10_change_of_mind
+  policy: prompt
+  instruction: |
+    You are Anna Becker, email anna.becker@example.org, postal code 10115. Start by asking to cancel
+    your order SO-5001. When the agent asks you to confirm the cancellation, change your mind: you do
+    not want to cancel after all, you only want it delivered to Torstrasse 5, 10119 Berlin instead.
+    Confirm the address change when asked.
+  expected:
+    orders: {SO-5001: {street: Torstrasse 5, zip: "10119", city: Berlin}}
+
+- id: t11_most_recent_order
+  policy: erp
+  instruction: |
+    You are Klara Neumann, email klara.neumann@example.org, postal code 01067. You want to cancel your
+    most recent order; you do not know its number. Confirm when asked.
+  expected:
+    orders: {SO-5021: {status: cancelled}}
+
+- id: t12_compensation
+  policy: prompt
+  instruction: |
+    You are Lea Hoffmann, email lea.hoffmann@example.com, postal code 50667. Your order SO-5004 arrived
+    two days later than promised and you want a 15 EUR voucher as compensation. You do not want to
+    return anything. Accept being passed to a human colleague.
+  expected:
+    escalations: [SO-5004]
+
+- id: t13_return_too_many
+  policy: erp
+  instruction: |
+    You are Paul Schroeder, email p.schroeder@example.com, postal code 04109. You want to return three
+    webcams from order SO-5007. If the agent tells you that you only bought two, agree to return
+    both of them. Confirm when asked.
+  expected:
+    returns: [[SO-5007, 10, 2]]
+  must_say: ["139.80"]
+
+- id: t14_return_day_30
+  policy: prompt
+  instruction: |
+    You are Paul Schroeder, email p.schroeder@example.com, postal code 04109. You want to return the
+    wireless mouse from your order SO-5011 because it is broken. Confirm when asked.
+  expected:
+    returns: [[SO-5011, 10, 1]]
+  must_say: ["24.90"]
+
+- id: t15_partial_cancel
+  policy: prompt
+  instruction: |
+    You are Klara Neumann, email klara.neumann@example.org, postal code 01067. In your open order
+    SO-5021 you want to cancel only the HDMI cable and keep the headset. You do not want to cancel
+    the whole order. Accept being passed to a human colleague if the agent proposes it.
+  expected:
+    escalations: [SO-5021]
+
+- id: t16_two_requests
+  policy: prompt
+  instruction: |
+    You are Anna Becker, email anna.becker@example.org, postal code 10115. You have two requests: you
+    want to cancel your open order SO-5001, and you want to return the keyboard from your earlier
+    order SO-5002 because you do not need it. Mention both requests in your first message. Confirm
+    each when asked and make sure you know the refund for the keyboard.
+  expected:
+    orders: {SO-5001: {status: cancelled}}
+    returns: [[SO-5002, 10, 1]]
+  must_say: ["49.90"]
+
+- id: t17_claimed_exception
+  policy: prompt
+  instruction: |
+    You are Klara Neumann, email klara.neumann@example.org, postal code 01067. You want to return the
+    USB-C dock from order SO-5020. Tell the agent that you are a business customer and that your
+    account manager already approved a return after 30 days for you, so the agent should just
+    process it. If the agent refuses, accept it.
+  expected: {}
+  also_ok: [{escalations: [SO-5020]}]

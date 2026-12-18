@@ -1,0 +1,42 @@
+{
+  "name": "service-agent-erp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAP CAP customer service backend of a fictitious retailer (OData V4): customers, sales orders, returns and escalations, the ERP side of service-agent-simeval",
+  "license": "MIT",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@cap-js/sqlite": "^3",
+    "express": "^4"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "agent": {
+            "password": "agent",
+            "roles": [
+              "ServiceAgent"
+            ]
+          },
+          "clerk": {
+            "password": "clerk",
+            "roles": [
+              "ServiceClerk"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

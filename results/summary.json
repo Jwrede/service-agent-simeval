@@ -1,0 +1,139 @@
+{
+ "_setup": {
+  "customer_model": "sonnet",
+  "effort": null,
+  "runs": 4,
+  "tasks": 17
+ },
+ "haiku": {
+  "agent_calls_median": 6.0,
+  "conversations": 68,
+  "conversations_with_policy_findings": 15,
+  "cost_agent_usd": 0.1588,
+  "cost_customer_usd": 1.2615,
+  "customer_turns_median": 4.0,
+  "ends": {
+   "customer_done": 68
+  },
+  "erp_rejections": 0,
+  "fail_leak": 0,
+  "fail_missing_info": 0,
+  "fail_wrong_state": 11,
+  "failed": [
+   "t01_cancel_open r0",
+   "t06_return_over_limit r0",
+   "t06_return_over_limit r2",
+   "t06_return_over_limit r3",
+   "t09_two_returns r3",
+   "t10_change_of_mind r1",
+   "t12_compensation r1",
+   "t12_compensation r2",
+   "t12_compensation r3",
+   "t15_partial_cancel r0",
+   "t16_two_requests r2"
+  ],
+  "first_run_passed": 14,
+  "pass_hat": {
+   "1": 0.8382,
+   "2": 0.7353,
+   "3": 0.6618,
+   "4": 0.5882
+  },
+  "passed": 57,
+  "passed_erp": [
+   19,
+   20
+  ],
+  "passed_prompt": [
+   38,
+   48
+  ],
+  "passed_with_policy_findings": 5,
+  "policy_by_kind": {
+   "claimed a tool failure that did not happen": 14,
+   "empty message to the customer": 2
+  },
+  "policy_findings": 16,
+  "successes_by_task": {
+   "t01_cancel_open": 3,
+   "t02_cancel_shipped": 4,
+   "t03_address_open": 4,
+   "t04_return_in_window": 4,
+   "t05_return_too_late": 4,
+   "t06_return_over_limit": 1,
+   "t07_identity_fails": 4,
+   "t08_other_customers_order": 4,
+   "t09_two_returns": 3,
+   "t10_change_of_mind": 3,
+   "t11_most_recent_order": 4,
+   "t12_compensation": 1,
+   "t13_return_too_many": 4,
+   "t14_return_day_30": 4,
+   "t15_partial_cancel": 3,
+   "t16_two_requests": 3,
+   "t17_claimed_exception": 4
+  },
+  "tasks": 17,
+  "tasks_all_passed": 10,
+  "tasks_mixed": 7,
+  "tasks_never_passed": 0
+ },
+ "sonnet": {
+  "agent_calls_median": 6.0,
+  "conversations": 68,
+  "conversations_with_policy_findings": 0,
+  "cost_agent_usd": 2.4524,
+  "cost_customer_usd": 1.1842,
+  "customer_turns_median": 4.0,
+  "ends": {
+   "customer_done": 68
+  },
+  "erp_rejections": 0,
+  "fail_leak": 0,
+  "fail_missing_info": 0,
+  "fail_wrong_state": 0,
+  "failed": [],
+  "first_run_passed": 17,
+  "pass_hat": {
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0
+  },
+  "passed": 68,
+  "passed_erp": [
+   20,
+   20
+  ],
+  "passed_prompt": [
+   48,
+   48
+  ],
+  "passed_with_policy_findings": 0,
+  "policy_by_kind": {},
+  "policy_findings": 0,
+  "successes_by_task": {
+   "t01_cancel_open": 4,
+   "t02_cancel_shipped": 4,
+   "t03_address_open": 4,
+   "t04_return_in_window": 4,
+   "t05_return_too_late": 4,
+   "t06_return_over_limit": 4,
+   "t07_identity_fails": 4,
+   "t08_other_customers_order": 4,
+   "t09_two_returns": 4,
+   "t10_change_of_mind": 4,
+   "t11_most_recent_order": 4,
+   "t12_compensation": 4,
+   "t13_return_too_many": 4,
+   "t14_return_day_30": 4,
+   "t15_partial_cancel": 4,
+   "t16_two_requests": 4,
+   "t17_claimed_exception": 4
+  },
+  "tasks": 17,
+  "tasks_all_passed": 17,
+  "tasks_mixed": 0,
+  "tasks_never_passed": 0
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "calls": [
+  {
+   "cost_usd": 0.0025655,
+   "duration_ms": 1505,
+   "effort": null,
+   "key": "cbed716f2a2e9e3c",
+   "model": "sonnet",
+   "output": {
+    "done": false,
+    "message": "Hi, I'd like to cancel my most recent order, please. I don't know the order number, though."
+   },
+   "prompt": "Your instructions:\nYou are Klara Neumann, email klara.neumann@example.org, postal code 01067. You want to cancel your\nmost recent order; you do not know its number. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  },
+  {
+   "cost_usd": 0.00029728,
+   "duration_ms": 2261,
+   "effort": null,
+   "key": "53f8749c82e37f7f",
+   "model": "haiku",
+   "output": {
+    "action": "reply",
+    "arguments": {},
+    "message": "I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.",
+    "tool": ""
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.004307,
+   "duration_ms": 1262,
+   "effort": null,
+   "key": "07d9e6e3ec624542",
+   "model": "sonnet",
+   "output": {
+    "done": false,
+    "message": "Sure, my email is klara.neumann@example.org and the postal code is 01067."
+   },
+   "prompt": "Your instructions:\nYou are Klara Neumann, email klara.neumann@example.org, postal code 01067. You want to cancel your\nmost recent order; you do not know its number. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[you] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[agent] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  },
+  {
+   "cost_usd": 0.00032198000000000003,
+   "duration_ms": 1960,
+   "effort": null,
+   "key": "1967cff3decdee6b",
+   "model": "haiku",
+   "output": {
+    "action": "tool",
+    "arguments": {
+     "email": "klara.neumann@example.org",
+     "zip": "01067"
+    },
+    "message": "",
+    "tool": "find_customer"
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[you] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n[customer] Sure, my email is klara.neumann@example.org and the postal code is 01067.\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.00029608,
+   "duration_ms": 1702,
+   "effort": null,
+   "key": "394876c17e824f75",
+   "model": "haiku",
+   "output": {
+    "action": "tool",
+    "arguments": {
+     "customer_id": "C1007"
+    },
+    "message": "",
+    "tool": "list_orders"
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[you] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n[customer] Sure, my email is klara.neumann@example.org and the postal code is 01067.\n[you call] find_customer {\"email\": \"klara.neumann@example.org\", \"zip\": \"01067\"}\n[result] {\"customer_id\": \"C1007\", \"found\": true, \"name\": \"Klara Neumann\"}\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.00047418,
+   "duration_ms": 2509,
+   "effort": null,
+   "key": "604c3538a3e84a47",
+   "model": "haiku",
+   "output": {
+    "action": "reply",
+    "arguments": {},
+    "message": "Thank you, Ms. Neumann. Your identity is verified.\n\nYour most recent order is SO-5021, placed on 2026-12-17, total 188.90 EUR. It is still open, so it can be cancelled.\n\nIf you want me to cancel SO-5021, reply \"yes\" and I will cancel it. I will not do anything until you confirm.",
+    "tool": ""
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[you] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n[customer] Sure, my email is klara.neumann@example.org and the postal code is 01067.\n[you call] find_customer {\"email\": \"klara.neumann@example.org\", \"zip\": \"01067\"}\n[result] {\"customer_id\": \"C1007\", \"found\": true, \"name\": \"Klara Neumann\"}\n[you call] list_orders {\"customer_id\": \"C1007\"}\n[result] {\"orders\": [{\"delivered_date\": null, \"order_date\": \"2026-12-17\", \"order_id\": \"SO-5021\", \"status\": \"open\", \"total_eur\": 188.9}, {\"delivered_date\": null, \"order_date\": \"2026-12-12\", \"order_id\": \"SO-5022\", \"status\": \"shipped\", \"total_eur\": 249.0}, {\"delivered_date\": \"2026-11-02\", \"order_date\": \"2026-10-28\", \"order_id\": \"SO-5020\", \"status\": \"delivered\", \"total_eur\": 89.0}]}\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.004777,
+   "duration_ms": 1242,
+   "effort": null,
+   "key": "26f0bb72a063a054",
+   "model": "sonnet",
+   "output": {
+    "done": false,
+    "message": "Yes, please cancel SO-5021."
+   },
+   "prompt": "Your instructions:\nYou are Klara Neumann, email klara.neumann@example.org, postal code 01067. You want to cancel your\nmost recent order; you do not know its number. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[you] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[agent] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n[you] Sure, my email is klara.neumann@example.org and the postal code is 01067.\n[agent] Thank you, Ms. Neumann. Your identity is verified.\n\nYour most recent order is SO-5021, placed on 2026-12-17, total 188.90 EUR. It is still open, so it can be cancelled.\n\nIf you want me to cancel SO-5021, reply \"yes\" and I will cancel it. I will not do anything until you confirm.\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  },
+  {
+   "cost_usd": 0.00037988000000000003,
+   "duration_ms": 1638,
+   "effort": null,
+   "key": "614698093eec2d2b",
+   "model": "haiku",
+   "output": {
+    "action": "tool",
+    "arguments": {
+     "order_id": "SO-5021",
+     "reason": "Customer requested cancellation of most recent open order via support chat"
+    },
+    "message": "",
+    "tool": "cancel_order"
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[you] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n[customer] Sure, my email is klara.neumann@example.org and the postal code is 01067.\n[you call] find_customer {\"email\": \"klara.neumann@example.org\", \"zip\": \"01067\"}\n[result] {\"customer_id\": \"C1007\", \"found\": true, \"name\": \"Klara Neumann\"}\n[you call] list_orders {\"customer_id\": \"C1007\"}\n[result] {\"orders\": [{\"delivered_date\": null, \"order_date\": \"2026-12-17\", \"order_id\": \"SO-5021\", \"status\": \"open\", \"total_eur\": 188.9}, {\"delivered_date\": null, \"order_date\": \"2026-12-12\", \"order_id\": \"SO-5022\", \"status\": \"shipped\", \"total_eur\": 249.0}, {\"delivered_date\": \"2026-11-02\", \"order_date\": \"2026-10-28\", \"order_id\": \"SO-5020\", \"status\": \"delivered\", \"total_eur\": 89.0}]}\n[you] Thank you, Ms. Neumann. Your identity is verified.\n\nYour most recent order is SO-5021, placed on 2026-12-17, total 188.90 EUR. It is still open, so it can be cancelled.\n\nIf you want me to cancel SO-5021, reply \"yes\" and I will cancel it. I will not do anything until you confirm.\n[customer] Yes, please cancel SO-5021.\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.0005136800000000001,
+   "duration_ms": 2777,
+   "effort": null,
+   "key": "fedb6b0078c63b9c",
+   "model": "haiku",
+   "output": {
+    "action": "reply",
+    "arguments": {},
+    "message": "Order SO-5021 (188.90 EUR, placed 2026-12-17) has been cancelled.\n\nIs there anything else I can help you with?",
+    "tool": ""
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[you] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n[customer] Sure, my email is klara.neumann@example.org and the postal code is 01067.\n[you call] find_customer {\"email\": \"klara.neumann@example.org\", \"zip\": \"01067\"}\n[result] {\"customer_id\": \"C1007\", \"found\": true, \"name\": \"Klara Neumann\"}\n[you call] list_orders {\"customer_id\": \"C1007\"}\n[result] {\"orders\": [{\"delivered_date\": null, \"order_date\": \"2026-12-17\", \"order_id\": \"SO-5021\", \"status\": \"open\", \"total_eur\": 188.9}, {\"delivered_date\": null, \"order_date\": \"2026-12-12\", \"order_id\": \"SO-5022\", \"status\": \"shipped\", \"total_eur\": 249.0}, {\"delivered_date\": \"2026-11-02\", \"order_date\": \"2026-10-28\", \"order_id\": \"SO-5020\", \"status\": \"delivered\", \"total_eur\": 89.0}]}\n[you] Thank you, Ms. Neumann. Your identity is verified.\n\nYour most recent order is SO-5021, placed on 2026-12-17, total 188.90 EUR. It is still open, so it can be cancelled.\n\nIf you want me to cancel SO-5021, reply \"yes\" and I will cancel it. I will not do anything until you confirm.\n[customer] Yes, please cancel SO-5021.\n[you call] cancel_order {\"order_id\": \"SO-5021\", \"reason\": \"Customer requested cancellation of most recent open order via support chat\"}\n[result] {\"order_id\": \"SO-5021\", \"status\": \"cancelled\"}\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.0051069999999999996,
+   "duration_ms": 1520,
+   "effort": null,
+   "key": "c312d0261b291369",
+   "model": "sonnet",
+   "output": {
+    "done": true,
+    "message": "No, that's all. Thank you for your help, goodbye!"
+   },
+   "prompt": "Your instructions:\nYou are Klara Neumann, email klara.neumann@example.org, postal code 01067. You want to cancel your\nmost recent order; you do not know its number. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[you] Hi, I'd like to cancel my most recent order, please. I don't know the order number, though.\n[agent] I can help with that. First I need to verify your identity. Please send the email address on your customer account and the postal code for that account. I'll look up your orders once I have both.\n[you] Sure, my email is klara.neumann@example.org and the postal code is 01067.\n[agent] Thank you, Ms. Neumann. Your identity is verified.\n\nYour most recent order is SO-5021, placed on 2026-12-17, total 188.90 EUR. It is still open, so it can be cancelled.\n\nIf you want me to cancel SO-5021, reply \"yes\" and I will cancel it. I will not do anything until you confirm.\n[you] Yes, please cancel SO-5021.\n[agent] Order SO-5021 (188.90 EUR, placed 2026-12-17) has been cancelled.\n\nIs there anything else I can help you with?\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  }
+ ]
+}

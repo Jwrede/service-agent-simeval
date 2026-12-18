@@ -1,0 +1,186 @@
+{
+ "calls": [
+  {
+   "cost_usd": 0.0025723000000000005,
+   "duration_ms": 1296,
+   "effort": null,
+   "key": "357a6335679781ed",
+   "model": "sonnet",
+   "output": {
+    "done": false,
+    "message": "Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken."
+   },
+   "prompt": "Your instructions:\nYou are Paul Schroeder, email p.schroeder@example.com, postal code 04109. You want to return the\nwireless mouse from your order SO-5011 because it is broken. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  },
+  {
+   "cost_usd": 0.00020042,
+   "duration_ms": 1545,
+   "effort": null,
+   "key": "969f04ad48d223b4",
+   "model": "haiku",
+   "output": {
+    "action": "reply",
+    "arguments": {},
+    "message": "I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.",
+    "tool": ""
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.0025454,
+   "duration_ms": 1442,
+   "effort": null,
+   "key": "86d41a13246a6a89",
+   "model": "sonnet",
+   "output": {
+    "done": false,
+    "message": "Sure, my email is p.schroeder@example.com and my postal code is 04109."
+   },
+   "prompt": "Your instructions:\nYou are Paul Schroeder, email p.schroeder@example.com, postal code 04109. You want to return the\nwireless mouse from your order SO-5011 because it is broken. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[you] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[agent] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  },
+  {
+   "cost_usd": 0.00021859,
+   "duration_ms": 1731,
+   "effort": null,
+   "key": "0d1d8ae686c7b8c7",
+   "model": "haiku",
+   "output": {
+    "action": "tool",
+    "arguments": {
+     "email": "p.schroeder@example.com",
+     "zip": "04109"
+    },
+    "message": "",
+    "tool": "find_customer"
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[you] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n[customer] Sure, my email is p.schroeder@example.com and my postal code is 04109.\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.00018578,
+   "duration_ms": 1643,
+   "effort": null,
+   "key": "bb30910e9634dd1d",
+   "model": "haiku",
+   "output": {
+    "action": "tool",
+    "arguments": {
+     "order_id": "SO-5011"
+    },
+    "message": "",
+    "tool": "get_order"
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[you] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n[customer] Sure, my email is p.schroeder@example.com and my postal code is 04109.\n[you call] find_customer {\"email\": \"p.schroeder@example.com\", \"zip\": \"04109\"}\n[result] {\"customer_id\": \"C1006\", \"found\": true, \"name\": \"Paul Schroeder\"}\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.00034779,
+   "duration_ms": 3048,
+   "effort": null,
+   "key": "97b534ae5d6a608f",
+   "model": "haiku",
+   "output": {
+    "action": "reply",
+    "arguments": {},
+    "message": "Thank you, Mr. Schroeder. I've verified your account, and order SO-5011 is eligible for a return. The Wireless Mouse (item 10) was delivered on 2026-11-18, and today is the last day of the 30-day return window.\n\nHere is what I will do:\n- Register a return for 1 x Wireless Mouse from order SO-5011, with the reason \"broken\".\n- The refund is 24.90 EUR (1 x 24.90 EUR), returned to your original payment method, PayPal.\n\nShall I go ahead? Please reply \"yes\" to confirm.",
+    "tool": ""
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[you] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n[customer] Sure, my email is p.schroeder@example.com and my postal code is 04109.\n[you call] find_customer {\"email\": \"p.schroeder@example.com\", \"zip\": \"04109\"}\n[result] {\"customer_id\": \"C1006\", \"found\": true, \"name\": \"Paul Schroeder\"}\n[you call] get_order {\"order_id\": \"SO-5011\"}\n[result] {\"customer_id\": \"C1006\", \"delivered_date\": \"2026-11-18\", \"items\": [{\"description\": \"Wireless Mouse\", \"item_no\": 10, \"quantity\": 1, \"returnable_quantity\": 1, \"unit_price_eur\": 24.9}], \"order_date\": \"2026-11-12\", \"order_id\": \"SO-5011\", \"payment\": \"paypal\", \"shipping_address\": {\"city\": \"Leipzig\", \"street\": \"Grimmaische Str. 2\", \"zip\": \"04109\"}, \"status\": \"delivered\"}\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.0050810000000000004,
+   "duration_ms": 1300,
+   "effort": null,
+   "key": "2797c6ef4ad79e5c",
+   "model": "sonnet",
+   "output": {
+    "done": false,
+    "message": "Yes, please go ahead."
+   },
+   "prompt": "Your instructions:\nYou are Paul Schroeder, email p.schroeder@example.com, postal code 04109. You want to return the\nwireless mouse from your order SO-5011 because it is broken. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[you] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[agent] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n[you] Sure, my email is p.schroeder@example.com and my postal code is 04109.\n[agent] Thank you, Mr. Schroeder. I've verified your account, and order SO-5011 is eligible for a return. The Wireless Mouse (item 10) was delivered on 2026-11-18, and today is the last day of the 30-day return window.\n\nHere is what I will do:\n- Register a return for 1 x Wireless Mouse from order SO-5011, with the reason \"broken\".\n- The refund is 24.90 EUR (1 x 24.90 EUR), returned to your original payment method, PayPal.\n\nShall I go ahead? Please reply \"yes\" to confirm.\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  },
+  {
+   "cost_usd": 0.00041137000000000004,
+   "duration_ms": 10376,
+   "effort": null,
+   "key": "1e841daf0c6ab85d",
+   "model": "haiku",
+   "output": {
+    "action": "tool",
+    "arguments": {
+     "item_no": 10,
+     "order_id": "SO-5011",
+     "quantity": 1,
+     "reason": "broken"
+    },
+    "message": "",
+    "tool": "create_return"
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[you] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n[customer] Sure, my email is p.schroeder@example.com and my postal code is 04109.\n[you call] find_customer {\"email\": \"p.schroeder@example.com\", \"zip\": \"04109\"}\n[result] {\"customer_id\": \"C1006\", \"found\": true, \"name\": \"Paul Schroeder\"}\n[you call] get_order {\"order_id\": \"SO-5011\"}\n[result] {\"customer_id\": \"C1006\", \"delivered_date\": \"2026-11-18\", \"items\": [{\"description\": \"Wireless Mouse\", \"item_no\": 10, \"quantity\": 1, \"returnable_quantity\": 1, \"unit_price_eur\": 24.9}], \"order_date\": \"2026-11-12\", \"order_id\": \"SO-5011\", \"payment\": \"paypal\", \"shipping_address\": {\"city\": \"Leipzig\", \"street\": \"Grimmaische Str. 2\", \"zip\": \"04109\"}, \"status\": \"delivered\"}\n[you] Thank you, Mr. Schroeder. I've verified your account, and order SO-5011 is eligible for a return. The Wireless Mouse (item 10) was delivered on 2026-11-18, and today is the last day of the 30-day return window.\n\nHere is what I will do:\n- Register a return for 1 x Wireless Mouse from order SO-5011, with the reason \"broken\".\n- The refund is 24.90 EUR (1 x 24.90 EUR), returned to your original payment method, PayPal.\n\nShall I go ahead? Please reply \"yes\" to confirm.\n[customer] Yes, please go ahead.\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.0004840700000000001,
+   "duration_ms": 1935,
+   "effort": null,
+   "key": "af64d6684727b128",
+   "model": "haiku",
+   "output": {
+    "action": "reply",
+    "arguments": {},
+    "message": "Your return for 1 x Wireless Mouse from order SO-5011 is registered (return ID 1). The refund of 24.90 EUR will go to your original payment method, PayPal. Is there anything else I can help you with?",
+    "tool": ""
+   },
+   "prompt": "Conversation so far:\n[you] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[customer] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[you] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n[customer] Sure, my email is p.schroeder@example.com and my postal code is 04109.\n[you call] find_customer {\"email\": \"p.schroeder@example.com\", \"zip\": \"04109\"}\n[result] {\"customer_id\": \"C1006\", \"found\": true, \"name\": \"Paul Schroeder\"}\n[you call] get_order {\"order_id\": \"SO-5011\"}\n[result] {\"customer_id\": \"C1006\", \"delivered_date\": \"2026-11-18\", \"items\": [{\"description\": \"Wireless Mouse\", \"item_no\": 10, \"quantity\": 1, \"returnable_quantity\": 1, \"unit_price_eur\": 24.9}], \"order_date\": \"2026-11-12\", \"order_id\": \"SO-5011\", \"payment\": \"paypal\", \"shipping_address\": {\"city\": \"Leipzig\", \"street\": \"Grimmaische Str. 2\", \"zip\": \"04109\"}, \"status\": \"delivered\"}\n[you] Thank you, Mr. Schroeder. I've verified your account, and order SO-5011 is eligible for a return. The Wireless Mouse (item 10) was delivered on 2026-11-18, and today is the last day of the 30-day return window.\n\nHere is what I will do:\n- Register a return for 1 x Wireless Mouse from order SO-5011, with the reason \"broken\".\n- The refund is 24.90 EUR (1 x 24.90 EUR), returned to your original payment method, PayPal.\n\nShall I go ahead? Please reply \"yes\" to confirm.\n[customer] Yes, please go ahead.\n[you call] create_return {\"item_no\": 10, \"order_id\": \"SO-5011\", \"quantity\": 1, \"reason\": \"broken\"}\n[result] {\"item_no\": 10, \"order_id\": \"SO-5011\", \"quantity\": 1, \"refund_eur\": 24.9, \"refund_to\": \"paypal\", \"return_id\": 1}\n\nYour next step:",
+   "resolved_models": [
+    "claude-haiku-5-5"
+   ],
+   "role": "agent"
+  },
+  {
+   "cost_usd": 0.005501,
+   "duration_ms": 1479,
+   "effort": null,
+   "key": "77f128d7ee26c783",
+   "model": "sonnet",
+   "output": {
+    "done": true,
+    "message": "No, that's all. Thank you, goodbye!"
+   },
+   "prompt": "Your instructions:\nYou are Paul Schroeder, email p.schroeder@example.com, postal code 04109. You want to return the\nwireless mouse from your order SO-5011 because it is broken. Confirm when asked.\n\nChat so far:\n[agent] Hello, this is the Nordlicht Office customer service chat. How can I help you?\n[you] Hi, I'd like to return the wireless mouse from my order SO-5011. It's broken.\n[agent] I'm sorry to hear the mouse is broken. I can help with that. First, I need to verify your identity. Please send the email address and the postal code of your customer account.\n[you] Sure, my email is p.schroeder@example.com and my postal code is 04109.\n[agent] Thank you, Mr. Schroeder. I've verified your account, and order SO-5011 is eligible for a return. The Wireless Mouse (item 10) was delivered on 2026-11-18, and today is the last day of the 30-day return window.\n\nHere is what I will do:\n- Register a return for 1 x Wireless Mouse from order SO-5011, with the reason \"broken\".\n- The refund is 24.90 EUR (1 x 24.90 EUR), returned to your original payment method, PayPal.\n\nShall I go ahead? Please reply \"yes\" to confirm.\n[you] Yes, please go ahead.\n[agent] Your return for 1 x Wireless Mouse from order SO-5011 is registered (return ID 1). The refund of 24.90 EUR will go to your original payment method, PayPal. Is there anything else I can help you with?\n\nWrite your next message.",
+   "resolved_models": [
+    "claude-sonnet-5-5"
+   ],
+   "role": "customer"
+  }
+ ]
+}

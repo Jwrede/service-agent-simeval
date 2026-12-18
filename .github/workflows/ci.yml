@@ -1,0 +1,41 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: CAP customer service (npm ci)
+        working-directory: cap
+        run: npm ci --no-audit --no-fund
+      - run: pip install -e .[dev]
+      - name: tests (grading, policy checks, ERP rules and roles over OData, conversation loop, replay)
+        run: SASE_REQUIRE_CAP=1 pytest -v
+      - name: replay of all recorded conversations against fresh CAP services reproduces the committed results
+        run: |
+          sase measure --out /tmp/results --workers 4
+          diff -ru results /tmp/results
+      - name: README tables match the results
+        run: |
+          sase report > /tmp/report.md
+          python scripts/check_readme.py /tmp/report.md
+      - name: example (one recorded conversation, replayed against the CAP service)
+        run: scripts/example.sh
